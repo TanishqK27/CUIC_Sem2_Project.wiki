@@ -19,6 +19,21 @@ Use the `/update-log` skill:
 
 ## Log Entries
 
+### 2026-02-18
+
+**Polymarket Player Props Data Collection Pipeline**
+
+- Added player props (points, rebounds, assists) collection to the existing `realtime_monitor.py` pipeline. No new API calls needed — props were already in the `series_id=10345` response but were being filtered out.
+- Created `player_prop_snapshots` PostgreSQL table storing player name, stat type, line, over/under prices, best bid/ask, spread, liquidity, volume, and CLOB token IDs.
+- First snapshot captured 367 props (127 points, 124 rebounds, 116 assists) across 40 active games. Approximately 1,835 rows were collected within the first hour.
+- Props are binary over/under markets (e.g., "LeBron James: Points Over 23.5" -> Yes/No at 0.55/0.45). Parsed player name from question field, and extracted `sportsMarketType` and line from the API response.
+- Deployed to Railway. No changes to `run_all.py` or `Procfile` were needed — props now collect automatically every cycle alongside game prices.
+
+**Deliverables created:**
+- `player_props_analysis.ipynb` — query notebook with overview stats, latest props by game, liquidity distribution, price movement tracking, biggest movers, and a custom SQL cell
+
+---
+
 ### 2026-02-13
 
 **Combined Player Stats Dataset + PostgreSQL Upload**
